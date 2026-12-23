@@ -1,0 +1,7 @@
+{
+	"discord.enabled": true,
+	"C_Cpp.default.includePath": [
+		"${workspaceFolder}/.sdk/include"
+	],
+	"C_Cpp.default.cStandard": "gnu17",
+}
