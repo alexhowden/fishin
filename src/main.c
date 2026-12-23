@@ -1,77 +1,77 @@
 // Simple DirectMedia Layer
 
 // headers
+#include "input.h"
 #include <SDL/SDL.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
 
-// screen attributes
-const int SCREEN_WIDTH = 640;
-const int SCREEN_HEIGHT = 480;
-const int SCREEN_BPP = 32;
+static const SDL_Rect boxes[BTN_COUNT] = {
+	[BTN_UP] = {140, 240, 40, 40},
+	[BTN_DOWN] = {140, 340, 40, 40},
+	[BTN_LEFT] = {90, 290, 40, 40},
+	[BTN_RIGHT] = {190, 290, 40, 40},
 
-// event handler
-int handleEvent(SDL_Event *event) {
-	while (SDL_PollEvent(event)) {
-		if (event->type == SDL_KEYDOWN) {
-			SDLKey key = event->key.keysym.sym;
-			printf("%d\n", key);
-			fflush(stdout);
+	[BTN_X] = {460, 240, 40, 40},
+	[BTN_B] = {460, 340, 40, 40},
+	[BTN_Y] = {410, 290, 40, 40},
+	[BTN_A] = {510, 290, 40, 40},
 
-			if (key == SDLK_ESCAPE) {
-				return 1;
-			}
-		}
-	}
+	[BTN_SELECT] = {270, 400, 40, 40},
+	[BTN_START] = {330, 400, 40, 40},
 
-	return 0;
-}
+	[BTN_L1] = {96, 60, 40, 40},
+	[BTN_L2] = {232, 60, 40, 40},
+	[BTN_R2] = {368, 60, 40, 40},
+	[BTN_R1] = {504, 60, 40, 40},
 
-int main(int argc, char *argv[]) {
+	[BTN_MENU] = {300, 20, 40, 40},
+};
+
+int main(void) {
 
 	// setup
+	Input input = {0};
 	SDL_Event event;
-	bool quit = false;
 
-	if (SDL_Init(SDL_INIT_VIDEO) != 0) {
-		printf("Couldn't initialize SDL: %s\n", SDL_GetError());
-		exit(1);
-	}
-
+	SDL_Surface *video;
+	SDL_Surface *screen;
+	game_init(&video, &screen);
 	atexit(SDL_Quit);
 
-	SDL_Surface* screen = SDL_SetVideoMode(SCREEN_WIDTH, SCREEN_HEIGHT, SCREEN_BPP, SDL_HWSURFACE);
-
-	if (screen == NULL) {
-		printf("Couldn't set %dx%dx%d video mode: %s\n", SCREEN_WIDTH, SCREEN_HEIGHT, SCREEN_BPP, SDL_GetError());
-		exit(1);
-	}
-
 	uint32_t black = SDL_MapRGB(screen->format, 0, 0, 0);
-	uint32_t white = SDL_MapRGB(screen ->format, 255, 255, 255);
+	// uint32_t white = SDL_MapRGB(screen ->format, 255, 255, 255);
+	uint32_t l_green = SDL_MapRGB(screen ->format, 42, 252, 42);
+	uint32_t d_green = SDL_MapRGB(screen ->format, 33, 163, 33);
 
 	// main loop
-	while (!quit && SDL_GetTicks() < 10000) {
-
-		if (handleEvent(&event) != 0) {
-			quit = true;
-		}
+	while (!input.quit) {
 
 		// draw to screen
 		SDL_FillRect(screen, NULL, black);
 
-		SDL_Rect rect;
-		rect.x = 0;
-		rect.y = 0;
-		rect.w = 40;
-		rect.h = 40;
-		SDL_FillRect(screen, &rect, white);
+		// SDL_Rect rect = {0, 0, 40, 40};
+		// SDL_FillRect(screen, &rect, white);
 
-		SDL_Flip(screen);
+		for (int i = 0; i < BTN_COUNT; ++i) {
+			SDL_Rect r = boxes[i];
+			if (input.held[i]) {
+				SDL_FillRect(screen, &r, d_green);
+			} else {
+				SDL_FillRect(screen, &r, l_green);
+			}
+		}
 
+		// draw to screen
+		SDL_BlitSurface(screen, NULL, video, NULL);
+		SDL_Flip(video);
+
+		// refresh rate
 		SDL_Delay(16);
 	}
 
+	// cleanup
+	SDL_FreeSurface(screen);
 	return 0;
 }
