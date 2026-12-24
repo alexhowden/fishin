@@ -2,10 +2,8 @@
 
 // headers
 #include "input.h"
+#include "screen.h"
 #include <SDL/SDL.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <stdbool.h>
 
 static const SDL_Rect boxes[BTN_COUNT] = {
 	[BTN_UP] = {140, 240, 40, 40},
@@ -33,12 +31,10 @@ int main(void) {
 
 	// setup
 	Input input = {0};
-	SDL_Event event;
 
 	SDL_Surface *video;
 	SDL_Surface *screen;
 	game_init(&video, &screen);
-	atexit(SDL_Quit);
 
 	uint32_t black = SDL_MapRGB(screen->format, 0, 0, 0);
 	// uint32_t white = SDL_MapRGB(screen ->format, 255, 255, 255);
@@ -48,7 +44,7 @@ int main(void) {
 	// main loop
 	while (!input.quit) {
 
-		handle_event(&event, &input);
+		handle_event(&input);
 
 		SDL_FillRect(screen, NULL, black);
 

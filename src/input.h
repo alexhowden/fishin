@@ -1,7 +1,6 @@
 // headers
 #ifndef INPUT_H
 #define INPUT_H
-#include <SDL/SDL.h>
 #include <stdbool.h>
 
 /*
@@ -49,8 +48,6 @@ typedef struct {
 	bool quit;
 } Input;
 
-static Button key_to_button(SDLKey key);
-void game_init(SDL_Surface **video, SDL_Surface **screen);
-int handle_event(SDL_Event *event, Input *input);
+void handle_event(Input *input);
 
 #endif
