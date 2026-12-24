@@ -74,7 +74,11 @@ int handle_event(SDL_Event *event, Input *input) {
 		Button btn = key_to_button(key);
 
 		switch(event->type) {
-			case SDL_KEYDOWN: {        n cfjnfec i ihszukS>ESe re
+			case SDL_KEYDOWN: {
+				if (btn == BTN_MENU) {
+					input->quit = true;
+				}
+
 				input->held[btn] = true;
 
 				printf("%d pressed\n", key);

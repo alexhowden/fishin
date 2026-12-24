@@ -48,11 +48,9 @@ int main(void) {
 	// main loop
 	while (!input.quit) {
 
-		// draw to screen
-		SDL_FillRect(screen, NULL, black);
+		handle_event(&event, &input);
 
-		// SDL_Rect rect = {0, 0, 40, 40};
-		// SDL_FillRect(screen, &rect, white);
+		SDL_FillRect(screen, NULL, black);
 
 		for (int i = 0; i < BTN_COUNT; ++i) {
 			SDL_Rect r = boxes[i];
